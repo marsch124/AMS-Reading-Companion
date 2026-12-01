@@ -362,6 +362,10 @@ enum Guide {
     ]
 
     static let news: [Release] = [
+        Release(version: "0.8.1", date: "1 December 2026", items: [
+            "Changed: the name of the app's file on the Mac. Before: “AMSReadingCompanion”, all joined. Now: “AMS Reading Companion”, with spaces, like your other apps, so Finder, Alfred and Spotlight show it that way.",
+            "Nothing else changes: your books, your data, your settings and the name on the iPhone stay the same.",
+        ]),
         Release(version: "0.8", date: "18 November 2026", items: [
             "New: the shelf “New on the shelf” (mint). It holds the books you own that you bought in the last 30 days, the newest first. When the day you bought a book is not known, the day the app first saw it counts. It stands after Up next. Before, a new book stood only under Not read yet, among all the others.",
             "New: the shelf “Waiting longest” (rust). It holds books you have not started and never opened, bought a year or more ago. The longest wait comes first, at most 20 books. It stands after Not read yet. Before, there was no way to see which old books wait the longest.",
