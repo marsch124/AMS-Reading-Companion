@@ -362,6 +362,9 @@ enum Guide {
     ]
 
     static let news: [Release] = [
+        Release(version: "0.8.2", date: "8 December 2026", items: [
+            "New: How it works starts with a line, “Course: learn it with a practice screen”, that opens this app's course in the browser — a practice screen where you try every part without touching your own books.",
+        ]),
         Release(version: "0.8.1", date: "1 December 2026", items: [
             "Changed: the name of the app's file on the Mac. Before: “AMSReadingCompanion”, all joined. Now: “AMS Reading Companion”, with spaces, like your other apps, so Finder, Alfred and Spotlight show it that way.",
             "Nothing else changes: your books, your data, your settings and the name on the iPhone stay the same.",

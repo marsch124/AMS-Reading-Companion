@@ -295,6 +295,7 @@ Platforms: iPhone, iPad, Mac.
 
 ## 12. Settings
 - 0.8: "Choose your shelves" is now "Main screen and shelves" (5.31); new line "Put away · N" (`settings-putaway`, 5.28).
+- How it works (0.8.2): its first line, `guide-course` ("Course: learn it with a practice screen"), opens https://claude.ai/artifact/JD2od3Mi35gxhsLJpxggu3 in the browser.
 - Button `settingsButton`. Items: How it works (`howItWorks`), What's new (`whatsNew`), the lists (section 3), "Save the shelf as a list" (0.5, see 5.9), 0.6 section "Your shelf": `settings-shelves` (5.14), `settings-kinds` (5.16), `settings-changes` (5.15); version line (`versionLine`, e.g. "AMS Reading Companion 0.3 (n)"), Done (`settingsDone`). Also `refresh-lists`, `import-kindle-file`, `import-file-note`, `lists-help`, `cloud-off`, `howItWorks` page `guidePage`, `whatsNew` page `newsPage`.
 
 ## 13. Data and safety

@@ -207,6 +207,10 @@ struct GuidePage: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
+                Link("Course: learn it with a practice screen", destination: URL(string: "https://claude.ai/artifact/JD2od3Mi35gxhsLJpxggu3")!)
+                    .font(.headline)
+                    .foregroundStyle(Theme.text(settingsColour))
+                    .accessibilityIdentifier("guide-course")
                 ForEach(Guide.guide) { part in
                     VStack(alignment: .leading, spacing: 5) {
                         Text(part.title)
