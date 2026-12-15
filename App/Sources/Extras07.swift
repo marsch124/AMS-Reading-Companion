@@ -54,8 +54,11 @@ struct FinishedCard: View {
                     Text(book.title)
                         .font(.body.weight(.semibold))
                         .lineLimit(2)
-                    StarsView(rating: stars, size: 26) { stars = $0 }
-                        .padding(.top, 1)
+                    HStack(spacing: 10) {
+                        StarsView(rating: stars, size: 26) { stars = $0 }
+                        if stars > 0 { ClearStarsButton { stars = StarRule.cleared } }
+                    }
+                    .padding(.top, 1)
                 }
                 Spacer(minLength: 0)
             }

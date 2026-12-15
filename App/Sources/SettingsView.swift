@@ -17,6 +17,8 @@ struct SettingsView: View {
     @State private var editingKinds = ProcessInfo.processInfo.arguments.contains("kinds")
     @State private var showingChanges = false
     @State private var showingPutAway = ProcessInfo.processInfo.arguments.contains("putaway")
+    // For pictures: `-settings -page guide` starts on How it works.
+    @State private var showingGuide = ProcessInfo.processInfo.arguments.contains("guide")
 
     private var version: String {
         let info = Bundle.main.infoDictionary
@@ -138,6 +140,7 @@ struct SettingsView: View {
             .sheet(isPresented: $showingChanges) { ChangesPage() }
             .sheet(isPresented: $showingPutAway) { PutAwayPage() }
             .navigationTitle("Settings")
+            .navigationDestination(isPresented: $showingGuide) { GuidePage() }
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
@@ -174,7 +177,7 @@ struct SettingsView: View {
 
     private func listRow(_ store: BookStore, key: String) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 7) {
-            Circle().fill(Theme.store(store)).frame(width: 8, height: 8)
+            StoreDot(store: store)
             VStack(alignment: .leading, spacing: 1) {
                 Text(store.name)
                 Text(line(key))
@@ -204,30 +207,62 @@ struct SettingsView: View {
 private let settingsColour = "purple"
 
 struct GuidePage: View {
+    // For pictures: `-zoom <picture name>` starts with that part shown bigger.
+    @State private var zoomed: GuideSection? = ProcessInfo.processInfo.arguments.firstIndex(of: "-zoom").flatMap { i in
+        i + 1 < ProcessInfo.processInfo.arguments.count
+            ? Guide.sections.first { $0.picture == ProcessInfo.processInfo.arguments[i + 1] } : nil }
+    #if os(iOS)
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    #endif
+
     var body: some View {
+        ScrollViewReader { reader in
         ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: 18) {
                 Link("Course: learn it with a practice screen", destination: URL(string: "https://claude.ai/artifact/JD2od3Mi35gxhsLJpxggu3")!)
                     .font(.headline)
                     .foregroundStyle(Theme.text(settingsColour))
                     .accessibilityIdentifier("guide-course")
-                ForEach(Guide.guide) { part in
-                    VStack(alignment: .leading, spacing: 5) {
-                        Text(part.title)
-                            .font(.headline)
-                            .foregroundStyle(Theme.text(settingsColour))
-                        ForEach(part.text, id: \.self) { line in
-                            Text(line).fixedSize(horizontal: false, vertical: true)
-                        }
-                    }
+                Text("Each part shows the real screen with made-up books. The numbers on a picture match the lines under it.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                ForEach(Guide.sections) { section in
+                    GuidePartView(section: section) { zoomed = $0 }
                 }
+                SignsView().id("signs")
             }
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+        // For pictures: `-signs` starts at "Signs in this app".
+        .task {
+            if ProcessInfo.processInfo.arguments.contains("-signs") {
+                try? await Task.sleep(nanoseconds: 800_000_000)
+                reader.scrollTo("signs", anchor: .top)
+            }
+        }
+        }
         .navigationTitle("How it works")
+        #if os(iOS)
+        .navigationBarTitleDisplayMode(.inline)
+        .sheet(item: sheetItem) { GuideViewer(section: $0) }
+        .fullScreenCover(item: coverItem) { GuideViewer(section: $0) }
+        #else
+        .sheet(item: $zoomed) { GuideViewer(section: $0) }
+        #endif
         .accessibilityIdentifier("guidePage")
     }
+
+    #if os(iOS)
+    // On iPad a sheet is a small form sheet, no bigger than the page: there the bigger picture covers the screen.
+    private var sheetItem: Binding<GuideSection?> {
+        Binding(get: { sizeClass == .regular ? nil : zoomed }, set: { zoomed = $0 })
+    }
+
+    private var coverItem: Binding<GuideSection?> {
+        Binding(get: { sizeClass == .regular ? zoomed : nil }, set: { zoomed = $0 })
+    }
+    #endif
 }
 
 struct NewsPage: View {

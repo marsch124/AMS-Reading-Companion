@@ -177,6 +177,7 @@ struct RootView: View {
                     if !ideas.isEmpty, model.data.shows(.whatNext) { WhatNextCard(ideas: ideas) }
                     if !model.data.owned.isEmpty, model.data.shows(.notes) { notesLine }
                     if model.data.shows(.quote), let quote = model.data.quoteOfDay() { QuoteLine(note: quote) }
+                    if !model.data.ownedAll.isEmpty { storeKey }
                     ForEach(model.data.mainShelves()) { shelf in
                         ShelfRow(shelf: shelf, coverWidth: coverWidth)
                     }
@@ -202,6 +203,13 @@ struct RootView: View {
                 }
             }
         }
+    }
+
+    /// The key to the store signs under the covers: only the stores that stand on the shelf.
+    private var storeKey: some View {
+        let used = Set(model.data.ownedAll.flatMap(\.stores))
+        return StoreKeyLine(stores: BookStore.keyOrder.filter(used.contains))
+            .padding(.horizontal, 12)
     }
 
     /// The big filter over the whole shelf.

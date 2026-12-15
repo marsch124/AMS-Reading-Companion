@@ -10,7 +10,8 @@ struct BookPage: View {
     @State private var askRemove = false
     @State private var askPutAway = false
     @State private var joining = false
-    @State private var editingNote = false
+    // For pictures: `-stars` starts with "Stars and note" open (with `-show <title word>`).
+    @State private var editingNote = ProcessInfo.processInfo.arguments.contains("-stars")
     @State private var price: PriceFound?
     @State private var priceAsked = false
     @State private var wishedNext = false
@@ -579,7 +580,7 @@ struct BookPage: View {
         VStack(alignment: .leading, spacing: 8) {
             ForEach(book.copies) { copy in
                 HStack(spacing: 8) {
-                    Circle().fill(Theme.store(copy.store)).frame(width: 10, height: 10)
+                    StoreDot(store: copy.store)
                     VStack(alignment: .leading, spacing: 1) {
                         Text("\(copy.store.name) · \(kindName(copy.kind))")
                         if let date = copy.purchased {
@@ -665,9 +666,16 @@ struct NotePage: View {
         NavigationStack {
             Form {
                 Section("Stars") {
-                    StarsView(rating: stars, size: 30) { stars = $0 }
-                        .padding(.vertical, 2)
-                    Text(stars == 0 ? "No stars. Tap a star to rate." : "Tap the last filled star to take one away.")
+                    HStack(spacing: 12) {
+                        StarsView(rating: stars, size: 30) { stars = $0 }
+                        Spacer(minLength: 0)
+                        if stars > 0 { ClearStarsButton { stars = StarRule.cleared } }
+                    }
+                    .padding(.vertical, 2)
+                    #if os(iOS)
+                    .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
+                    #endif
+                    Text(stars == 0 ? "No stars. Tap a star to rate." : "Tap a star to change the rating. Clear removes the stars.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }

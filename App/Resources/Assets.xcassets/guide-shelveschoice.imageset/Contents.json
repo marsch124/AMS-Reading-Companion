@@ -1,0 +1,22 @@
+{
+  "images": [
+    {
+      "filename": "shelveschoice-day.jpg",
+      "idiom": "universal"
+    },
+    {
+      "filename": "shelveschoice-night.jpg",
+      "idiom": "universal",
+      "appearances": [
+        {
+          "appearance": "luminosity",
+          "value": "dark"
+        }
+      ]
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

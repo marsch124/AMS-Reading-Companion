@@ -1,0 +1,22 @@
+{
+  "images": [
+    {
+      "filename": "changes-day.jpg",
+      "idiom": "universal"
+    },
+    {
+      "filename": "changes-night.jpg",
+      "idiom": "universal",
+      "appearances": [
+        {
+          "appearance": "luminosity",
+          "value": "dark"
+        }
+      ]
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

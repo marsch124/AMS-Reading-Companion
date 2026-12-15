@@ -1,0 +1,22 @@
+{
+  "images": [
+    {
+      "filename": "notes-day.jpg",
+      "idiom": "universal"
+    },
+    {
+      "filename": "notes-night.jpg",
+      "idiom": "universal",
+      "appearances": [
+        {
+          "appearance": "luminosity",
+          "value": "dark"
+        }
+      ]
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

@@ -6,7 +6,9 @@ import SwiftUI
 struct SearchView: View {
     @EnvironmentObject private var model: ReadingModel
     @Environment(\.dismiss) private var dismiss
-    @State private var text = ""
+    // For pictures: `-query <words>` starts with those words typed.
+    @State private var text = ProcessInfo.processInfo.arguments.firstIndex(of: "-query").flatMap { i in
+        i + 1 < ProcessInfo.processInfo.arguments.count ? ProcessInfo.processInfo.arguments[i + 1] : nil } ?? ""
     @State private var adding = false
     @FocusState private var focused: Bool
 

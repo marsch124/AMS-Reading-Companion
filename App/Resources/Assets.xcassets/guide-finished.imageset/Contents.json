@@ -1,0 +1,22 @@
+{
+  "images": [
+    {
+      "filename": "finished-day.jpg",
+      "idiom": "universal"
+    },
+    {
+      "filename": "finished-night.jpg",
+      "idiom": "universal",
+      "appearances": [
+        {
+          "appearance": "luminosity",
+          "value": "dark"
+        }
+      ]
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

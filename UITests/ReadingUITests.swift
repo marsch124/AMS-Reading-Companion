@@ -161,4 +161,18 @@ final class ReadingUITests: XCTestCase {
         let away = launch(["-settings", "-page", "putaway"])
         shows(away, "putaway-page")
     }
+
+    // MARK: 0.9
+
+    /// How it works is a picture guide: the first part's picture opens bigger and Done closes it.
+    func testPictureGuideOpensBigger() {
+        let app = launch(["-settings"])
+        tap(app, "howItWorks")
+        shows(app, "guidePage")
+        shows(app, "guide-part-shelves")
+        tap(app, "guide-zoom-shelves")
+        shows(app, "guide-viewer")
+        tap(app, "guide-viewer-done")
+        shows(app, "guide-part-shelves")
+    }
 }

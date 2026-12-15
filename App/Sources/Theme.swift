@@ -49,7 +49,17 @@ enum Theme {
         case .kobo: return dynamic(day: (0.85, 0.35, 0.19), night: (0.96, 0.52, 0.36))
         case .kindle: return dynamic(day: (0.16, 0.47, 0.87), night: (0.45, 0.70, 1.00))
         case .apple: return dynamic(day: (0.47, 0.47, 0.50), night: (0.66, 0.66, 0.70))
-        case .own: return text("teal")
+        case .own: return dynamic(day: (0.27, 0.31, 0.39), night: (0.58, 0.63, 0.72))
+        }
+    }
+
+    /// Each store's sign behind white letters: the same strong shade day and night, so the letters always read.
+    static func storeFill(_ store: BookStore) -> Color {
+        switch store {
+        case .kobo: return Color(red: 0.80, green: 0.30, blue: 0.14)
+        case .kindle: return Color(red: 0.14, green: 0.42, blue: 0.82)
+        case .apple: return Color(red: 0.42, green: 0.42, blue: 0.46)
+        case .own: return Color(red: 0.27, green: 0.31, blue: 0.39)
         }
     }
 
@@ -157,7 +167,24 @@ struct CoverView: View {
     }
 }
 
-/// The small marks under a cover: one dot per store, an open lock for lock-free, headphones for an audiobook.
+/// A store's sign: its short letters (A, Ko, Ki, F) in white on the store's colour. Under covers and in the shelf's key.
+struct StoreDot: View {
+    let store: BookStore
+
+    var body: some View {
+        Text(store.short)
+            .font(.system(size: 8.5, weight: .bold, design: .rounded))
+            .foregroundStyle(.white)
+            .lineLimit(1)
+            .fixedSize()
+            .padding(.horizontal, 3)
+            .frame(minWidth: 13, minHeight: 13)
+            .background(Theme.storeFill(store), in: Capsule())
+            .accessibilityLabel(store.name)
+    }
+}
+
+/// The small marks under a cover: one sign per store (A, Ko, Ki, F), an open lock for lock-free, headphones for an audiobook.
 struct StoreMarks: View {
     let book: Book
 
@@ -166,8 +193,7 @@ struct StoreMarks: View {
     var body: some View {
         HStack(spacing: 3) {
             ForEach(book.stores, id: \.self) { store in
-                Circle().fill(Theme.store(store)).frame(width: 8, height: 8)
-                    .accessibilityLabel(store.name)
+                StoreDot(store: store)
             }
             if book.isLockFree {
                 AppMarkView(.lockOpen, size: 13, colour: Theme.text("teal"))
@@ -183,6 +209,28 @@ struct StoreMarks: View {
             }
         }
         .frame(height: 13)
+    }
+}
+
+/// The one-line key on the main screen: what each store's sign under a cover means.
+struct StoreKeyLine: View {
+    let stores: [BookStore]
+
+    var body: some View {
+        HStack(spacing: 4) {
+            Text("Shops:")
+            ForEach(stores, id: \.self) { store in
+                StoreDot(store: store)
+                Text(store == .own ? "own file" : store.name)
+                    .padding(.trailing, 4)
+            }
+        }
+        .font(.footnote)
+        .foregroundStyle(.secondary)
+        .lineLimit(1)
+        .minimumScaleFactor(0.8)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("store-key")
     }
 }
 
@@ -268,7 +316,8 @@ final class Covers: ObservableObject {
     }
 }
 
-/// The owner's stars for a book: five hand-drawn stars, the given ones filled. With `tap` they can be set.
+/// The owner's stars for a book: five hand-drawn stars, the given ones filled. With `tap` they can be set:
+/// the tapped star is the rating, also the one that already is (see `StarRule`). "Clear" beside them removes it.
 struct StarsView: View {
     let rating: Int
     var size: CGFloat = 18
@@ -285,11 +334,24 @@ struct StarsView: View {
                 }
                 .frame(width: size, height: size)
                 .contentShape(Rectangle())
-                .onTapGesture { tap?(n == rating ? n - 1 : n) }
+                .onTapGesture { tap?(StarRule.tap(n, current: rating)) }
                 .accessibilityLabel("\(n) star\(n == 1 ? "" : "s")")
                 .accessibilityIdentifier("star-\(n)")
                 .accessibilityAddTraits(tap == nil ? [] : .isButton)
             }
         }
+    }
+}
+
+/// The small word beside stars that can be set: it removes the rating. Shown only when there are stars.
+struct ClearStarsButton: View {
+    let action: () -> Void
+
+    var body: some View {
+        Button("Clear", action: action)
+            .buttonStyle(.plain)
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(Theme.text("amber"))
+            .accessibilityIdentifier("stars-clear")
     }
 }

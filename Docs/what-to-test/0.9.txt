@@ -1,0 +1,11 @@
+AMS Reading Companion 0.9 (15 Dec 2026)
+
+Please try:
+1. Stars: open a finished book › Your stars and note › Edit. Tap the star that is already your rating: the stars stay (before, one went away). "Clear" beside the stars removes them. Save.
+2. Shop signs: under each cover the shops now carry letters: A Apple Books, Ko Kobo, Ki Kindle, F own file. A one-line key above the shelves says so.
+3. Settings › How it works: now one picture of the real screen per part (by day and by night), with numbered circles and short lines. Tap a picture to see it bigger, Done closes it (Escape on the Mac). At the end: "Signs in this app".
+
+Earlier versions:
+0.8.2 – How it works starts with a line that opens the course.
+0.8.1 – The Mac app's file is named with spaces.
+0.8 – New on the shelf, Waiting longest, Your authors, store collections as tags, put away, join two books, change several at once, main-screen switches, To do ticks.
