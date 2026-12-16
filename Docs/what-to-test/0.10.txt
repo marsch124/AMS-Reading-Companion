@@ -1,0 +1,13 @@
+AMS Reading Companion 0.10 (16 Dec 2026)
+
+No more teal or mint. Please look at:
+1. Main screen: the Lock-free shelf and the open-lock mark under a cover are lime green now; "New on the shelf" is plum.
+2. Reading notes: the kind Thought is gold now (also the ones you wrote before).
+3. Your reading › Numbers: PDFs (By kind) is wine red; By language is dark blue.
+4. A book's page: Tags (heading, Edit, chips) are violet; the dot on a tag from a shop's collection too.
+5. Books with no cover picture: one of the eight tile colours changed from teal-green to brick red.
+6. Settings › How it works › Signs in this app: 22 signs, one new (the violet dot).
+
+Earlier versions:
+0.9 – stars keep the rating, shop signs with letters, picture guide.
+0.8.2 – How it works starts with a line that opens the course.

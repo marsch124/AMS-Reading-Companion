@@ -111,7 +111,7 @@ struct TagsPage: View {
     @State private var newTag = ""
     @State private var loaded = false
 
-    private let colour = "teal"
+    private let colour = "violet"
 
     private func isOn(_ tag: String) -> Bool {
         let key = LibraryData.tagKey(tag)

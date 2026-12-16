@@ -1,4 +1,4 @@
-# AMS Reading Companion — specification, version 0.9 (15 December 2026)
+# AMS Reading Companion — specification, version 0.10 (16 December 2026)
 
 Platforms: iPhone, iPad, Mac.
 
@@ -58,12 +58,12 @@ Platforms: iPhone, iPad, Mac.
   1. Reading now (`reading`, purple): status Reading AND not gave up AND (set by hand, OR the store gave no last-opened day, OR last opened within 90 days before the newest last-opened day of any owned book). Newest opened first.
   1a. Up next (`upnext`, indigo), right under Reading now (0.5): the Up next list (5.5) in the owner's order; title "Up next · n". Left out when empty.
   1b. (0.6) Kept filters (`saved-<id>`, sea blue), one shelf each in the order they were kept, title "<name> · n", note "No book fits this filter now." when empty (see 5.10).
-  1c. (0.8) New on the shelf (`new`, mint): owned books bought, or, when no purchase day is known, first seen, in the last 30 days; newest first; not put away. Stands after Up next. Left out when empty.
+  1c. (0.8) New on the shelf (`new`, plum): owned books bought, or, when no purchase day is known, first seen, in the last 30 days; newest first; not put away. Stands after Up next. Left out when empty.
   2. Not read yet (`unread`, red): status Not read only (since 0.3 started books are no longer here), newest purchase first, with count, e.g. "Not read yet · 84".
   2a. (0.8) Waiting longest (`waiting`, rust): status Not read AND never opened AND bought a year or more ago; the longest wait first; at most 20. Stands after Not read yet. Left out when empty.
   3. One shelf per series with 2 or more owned books (`series-<plain name>`, green), in series order, with the series note (5.2).
   4. Set aside (`aside`, brown): status Reading AND not gave up AND not on Reading now (started, not opened in the 90 days before the latest reading). Newest opened first; title "Set aside · n". Reading now and Set aside never share a book. Before 0.3 these stood under Not read yet (real data 17 Nov 2026: 72).
-  5. Lock-free (`lockfree`, teal), by title
+  5. Lock-free (`lockfree`, lime), by title
   6. Audiobooks (`audio`, amber), by title
   7. Bought twice (`twice`, pink), by title: a book with copies of the same kind (to read, or to listen to) in two different stores; own files do not count. Real data 17 Nov 2026: 7, of which 3 Kindle + Apple Books.
   7a. (0.7) Read + listen (`pairs`): titles owned both to read (an ebook or an own file, in any store) and to listen to (an audiobook, in any store). Not the same as Bought twice (same kind in two stores). Hidden or moved in Choose your shelves like the others (5.14). The book page says "You own this to read and to listen to".
@@ -177,7 +177,7 @@ Platforms: iPhone, iPad, Mac.
 - Pen `new-note` (main screen, right end of the "Reading notes" line): a new note for `noteBook` (the first book of Reading now, else the first of Up next, else the first owned); with no book, or read-only, it opens the notebook. Sheet `note-page`: book line `note-book` (opens a picker `notebook-search`, `notebook-row-<id>`, `notebook-none`, `notebook-cancel`; Reading now and Up next while the field is empty), kinds `note-kind-<id>` (with the kind's colour dot) and `note-kinds-edit` ("Your own…"), text `note-text`, `note-type` (focus), `note-speak` (Speak / Stop), `note-photo` (Photo of the page), page field `note-page-field`, `note-trouble`, Cancel `note-cancel` (Escape), Save `note-save` (needs words and a kind). A changed note also has `note-share` (one note as words) and `note-remove` (asks). The book can be changed on an existing note. `-notes` opens the notebook, `-newnote` a new note.
 - Speak (`Dictation`): asks once for speech and for the microphone; language of the book (sv, de, en) else the device's; on the device itself where it can; text joins the note. Trouble words in `note-trouble`.
 - Photo of the page (`PageTextReader`, `PageLinesPage` `page-lines`): iPhone and iPad take a picture with the camera (the photo library when there is no camera); the Mac opens a picture file. Vision reads the lines (sv, en, de), top to bottom; the owner ticks lines `lines-row-<i>` (`lines-all`, `lines-none`), `lines-use` "Use <n> lines" (all lines when none ticked), `lines-cancel`; a line ending in a hyphen joins the next without it. States: `lines-reading`, `lines-none-found`.
-- Data: notes `notes` (id, bookID, text, kind, page, made, changed, removed); kinds `noteKinds` (id, name, colour) with `noteKindsChanged`. Start kinds: Quote (purple), Thought (teal), To do (red), Word to look up (blue); own kinds get green, pink, indigo, amber, brown in turn. A removed kind's notes stand under "Other" (`kindsInUse`). A removed note is a marker (`removed`); notes of a book no longer shown are hidden. Note text: a kind name at most 30 letters, a name already there adds nothing.
+- Data: notes `notes` (id, bookID, text, kind, page, made, changed, removed); kinds `noteKinds` (id, name, colour) with `noteKindsChanged`. Start kinds: Quote (purple), Thought (gold; a kind saved with the old colour name "teal" shows gold, `Theme.legacy`), To do (red), Word to look up (blue); own kinds get green, pink, indigo, amber, brown in turn. A removed kind's notes stand under "Other" (`kindsInUse`). A removed note is a marker (`removed`); notes of a book no longer shown are hidden. Note text: a kind name at most 30 letters, a name already there adds nothing.
 - Book page: "Reading notes · n" with `book-new-note`, rows `book-note-<id>`, and `book-notes-send` ("Send all <n> notes as one page"; one note: "Send this note as a page").
 - Notebook `notes-page` (Done `notes-done`, `notes-new` "New note", empty `notes-empty`): all notes, the newest first (`notes-note-<id>`), kinds on top as chips `notes-kind-all`, `notes-kind-<id>` (`notes-kind-other`) with counts; a tap opens the note (not when read-only). The arrangement is the owner's pick of 18 Nov 2026 (`NotesPage.arrangement = .notebook`; "book by book" is kept in the code, unused).
 - Kinds page `kinds-page` (Settings › "Kinds of notes" `settings-kinds`, and "Your own…"): per kind name field `kind-name-<id>` (rename on Return or leaving the field) and `kind-remove-<id>` (asks), new `kind-new` + `kind-add`, Done `kinds-done`. `-page kinds` (with `-settings`) opens it. The last kind cannot be removed (its remove mark is hidden; `removeKind` refuses). Read-only: fields and marks are disabled.
@@ -242,9 +242,9 @@ Platforms: iPhone, iPad, Mac.
 ## 6. Cover marks
 - Store signs (0.9, `StoreDot`, letters from `BookStore.short` in ReadingCore): a capsule at least 13 pt tall with white bold rounded 8.5-pt letters on the store's fixed fill colour (the same day and night, `Theme.storeFill`): A = Apple Books (grey), Ko = Kobo (red-orange), Ki = Kindle (blue), F = own file (slate; teal before 0.9, which looked like the lock-free mark). No two stores share letters (rule test `testEveryStoreHasItsOwnSign`). Before 0.9: an 8-pt dot in colour only. The same sign stands on the book page beside each copy and in Settings beside each book list.
 - Key line on the main screen (0.9, `StoreKeyLine`, id `store-key`): above the shelves, after the quote of the day, when the shelf owns any book: "Shops:" and, for each store that stands on the shelf (in the order A, Ko, Ki, F), its sign and name ("own file" for F). One line, shrinks to 80 % before it cuts.
-- Open-lock mark when lock-free; headphones mark for an audiobook; bookmark for a wish.
-- Every mark and colour with its meaning: How it works › Signs in this app (0.9, `SignsView`, id `guide-signs`, 21 signs).
-- No cover picture: coloured tile with the title.
+- Open-lock mark (lime) when lock-free; headphones mark for an audiobook; bookmark for a wish.
+- Every mark and colour with its meaning: How it works › Signs in this app (0.9, `SignsView`, id `guide-signs`, 22 signs).
+- No cover picture: coloured tile with the title (eight colours by the title; 0.10: the teal-green one became dark brick red, also in the widget).
 
 ## 6.1 Stars (0.9 fix)
 - `StarsView` with a `tap`: the tapped star n becomes the rating, also when n already is the rating (`StarRule.tap`; rule test `testTappingTheCurrentStarKeepsTheRating`). Before 0.9 a tap on the current star took one star away.
@@ -384,6 +384,7 @@ All requests: 8 seconds time limit; an error or any doubt gives "nothing", never
 - Kobo and Kindle prices (the stores do not let an app read them).
 
 ## 19. Version history
+- 0.10 (16 Dec 2026): no teal, no mint. One colour, one meaning: lime = lock-free (mark, shelf, guide part); gold = Thought notes; wine = PDFs bar (Numbers › By kind); navy = By language heading and bars; violet = tags (book page heading, Edit, chips, store-collection dot, add-tag pages); plum = New on the shelf; cover tile teal-green (0.13, 0.50, 0.42) → brick red (0.50, 0.24, 0.26). Theme: `teal` and `mint` left the palette; `Theme.legacy` shows a saved "teal" as gold and "mint" as plum. Signs in this app: 22 (new: violet dot = tag from a shop's collection). Guide pictures shelves, book, notes, newnote, (year) retaken. File format unchanged (5).
 - 0.9 (15 Dec 2026): stars — the tapped star is the rating, also the current one; "Clear" removes stars. Store signs with letters (A, Ko, Ki, F) instead of colour-only dots, own file slate; key line on the main screen. How it works = picture guide (45 paragraph parts → 20 parts, 16 pictures day + night) + Signs in this app (21). Old guide text → chapter 20.
 - 0.1 (17 Nov 2026): first version.
 - 0.2 (17 Nov 2026): fix. Built-in Kindle entries left out (16 entries became 2); samples and built-in items marked later leave the shelf; honest Kindle count in Settings.
@@ -449,12 +450,12 @@ In 0.9 How it works became a picture guide: one real screen picture per part (da
 - The usual order from the top: Reading now, Up next, New on the shelf, your own shelves (see The big filter), Not read yet, Waiting longest, each series, Set aside, Lock-free, Audiobooks, Bought twice, Read + listen, Finished, Gave up, Wish list. You can hide shelves and change the order (see Main screen and shelves).
 - Reading now (purple): the books you opened lately. A book you set to Reading yourself always stays here.
 - Up next (indigo): the books you chose to read next, in your order, with the count, for example “Up next · 3”. See Up next.
-- New on the shelf (mint): the books you own that you bought in the last 30 days, the newest first. When the day you bought a book is not known, the day the app first saw it counts instead. A book you put away is not here.
+- New on the shelf (plum): the books you own that you bought in the last 30 days, the newest first. When the day you bought a book is not known, the day the app first saw it counts instead. A book you put away is not here.
 - Not read yet (red): newest purchase first, with the count, for example “Not read yet · 84”. Books you started are not here any more.
 - Waiting longest (rust): books you have not started and never opened, bought a year or more ago. The longest wait comes first, and the shelf shows at most 20 books.
 - One shelf for each series of which you own two books or more (green), in series order. The note says “3 of 7 · missing 2 and 4” when a public book catalogue knows how long the series is. When it does not, the note says “3 owned · missing 2”, and gaps are then known only below the highest number you own. You can also type the length yourself (see Series length by hand).
 - Set aside (brown): books you started but have not opened in the 90 days before your latest reading. Before, they stood under Not read yet. Reading now and Set aside never hold the same book.
-- Lock-free (teal). Audiobooks (amber).
+- Lock-free (lime). Audiobooks (amber).
 - Bought twice (pink): every book you own to read, or to listen to, in two stores, for example Kindle and Apple Books. Your own files do not count.
 - Read + listen: the titles you own both to read (an ebook or your own file) and to listen to (an audiobook), in whatever stores. This is not the same as Bought twice: there the same kind stands in two stores. Here the two kinds are different. A book's page says “You own this to read and to listen to”.
 - Finished (grey): most recent first. Gave up (grey): books you started and gave up on. Wish list (blue): shown even when empty, unless you hide it.
@@ -542,7 +543,7 @@ In 0.9 How it works became a picture guide: one real screen picture per part (da
 
 ### 20.18 The dots and marks
 
-- Under each cover stand small coloured dots for its stores: Kobo red-orange, Kindle blue, Apple Books grey, own file teal.
+- Under each cover stand small coloured dots for its stores: Kobo red-orange, Kindle blue, Apple Books grey, own file slate.
 - An open-lock mark means the book has no lock. A headphones mark means an audiobook.
 - A book without a cover picture shows a coloured tile with its title.
 - Books that came without a cover (Kindle books from a list file, books you added by hand, wishes) get one if a public book catalogue knows it. The app asks once per book, by title and author. When nothing fits, the coloured title tile stays.

@@ -78,7 +78,7 @@ private enum Palette {
     /// Same colour as Theme.tile(for:) in the app.
     static func tile(for title: String) -> Color {
         let tiles: [(Double, Double, Double)] = [
-            (0.48, 0.31, 0.54), (0.20, 0.44, 0.62), (0.13, 0.50, 0.42), (0.66, 0.36, 0.24),
+            (0.48, 0.31, 0.54), (0.20, 0.44, 0.62), (0.50, 0.24, 0.26), (0.66, 0.36, 0.24),
             (0.62, 0.47, 0.14), (0.36, 0.38, 0.62), (0.56, 0.27, 0.38), (0.30, 0.46, 0.30),
         ]
         let sum = title.unicodeScalars.reduce(0) { ($0 &* 31 &+ Int($1.value)) % 9973 }

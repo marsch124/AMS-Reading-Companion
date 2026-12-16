@@ -217,7 +217,7 @@ struct SignsView: View {
             ForEach(BookStore.keyOrder, id: \.self) { store in
                 sign(StoreDot(store: store), store == .own ? "Your own file (EPUB or PDF), under a cover" : "The book is in \(store.name), under a cover")
             }
-            sign(AppMarkView(.lockOpen, size: 15, colour: Theme.text("teal")), "Lock-free: no store lock, it can be sent")
+            sign(AppMarkView(.lockOpen, size: 15, colour: Theme.text("lime")), "Lock-free: no store lock, it can be sent")
             sign(IconMark(.hand("headphones"), size: 15, colour: Theme.text("amber")), "An audiobook")
             sign(AppMarkView(.bookmark, size: 14, colour: Theme.text("blue")), "On your wish list, not owned")
             sign(progressBar, "How far you have read (from the store)")
@@ -234,6 +234,7 @@ struct SignsView: View {
             sign(AppMarkView(.minus, size: 13, colour: Theme.text("red")), "What changed: a book that left")
             sign(ControlMarkView(.minusCircle, size: 16, colour: Theme.text("red")), "Remove this line (asks first)")
             sign(Circle().fill(Theme.text("orange")).frame(width: 8, height: 8), "A kind of note, in its own colour")
+            sign(Circle().fill(Theme.text("violet")).frame(width: 8, height: 8), "A tag from a shop's collection (change it in the shop)")
             sign(Text("Aa").font(.footnote.weight(.bold)).foregroundStyle(Theme.text("purple")), "A coloured heading: each shelf and part has its own colour")
             sign(GuideNumber(n: 1, size: 16), "How it works: the circle on a picture and its line")
         }

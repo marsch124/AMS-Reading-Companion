@@ -13,15 +13,13 @@ enum Theme {
         "purple": ((0.48, 0.31, 0.54), (0.80, 0.66, 0.88)),
         "red": ((0.79, 0.29, 0.20), (1.00, 0.60, 0.50)),
         "green": ((0.07, 0.52, 0.35), (0.38, 0.84, 0.62)),
-        "teal": ((0.02, 0.50, 0.53), (0.36, 0.82, 0.84)),
         "amber": ((0.70, 0.45, 0.02), (0.96, 0.75, 0.30)),
         "blue": ((0.14, 0.40, 0.84), (0.52, 0.72, 1.00)),
         "grey": ((0.40, 0.43, 0.48), (0.66, 0.69, 0.74)),
         "pink": ((0.74, 0.22, 0.47), (0.98, 0.58, 0.76)),
         "brown": ((0.55, 0.37, 0.20), (0.85, 0.68, 0.48)),
         "indigo": ((0.30, 0.32, 0.78), (0.66, 0.68, 1.00)),
-        // New on the shelf, Waiting longest.
-        "mint": ((0.05, 0.55, 0.45), (0.42, 0.86, 0.74)),
+        // Waiting longest.
         "rust": ((0.66, 0.30, 0.14), (0.96, 0.62, 0.44)),
         // Read + listen.
         "olive": ((0.38, 0.48, 0.08), (0.74, 0.84, 0.42)),
@@ -29,17 +27,31 @@ enum Theme {
         "orange": ((0.78, 0.38, 0.04), (1.00, 0.66, 0.34)),
         // The big filter and the shelves kept from it.
         "sea": ((0.04, 0.44, 0.64), (0.40, 0.78, 0.96)),
+        // 0.10: the five colours that took the place of teal and mint (see `legacy`).
+        "lime": ((0.38, 0.62, 0.04), (0.68, 0.90, 0.30)),      // Lock-free
+        "gold": ((0.62, 0.54, 0.00), (0.98, 0.86, 0.30)),      // Thought notes
+        "plum": ((0.60, 0.20, 0.60), (0.90, 0.55, 0.90)),      // New on the shelf
+        "violet": ((0.42, 0.25, 0.85), (0.74, 0.62, 1.00)),    // Tags
+        "wine": ((0.58, 0.12, 0.28), (0.95, 0.50, 0.62)),      // PDFs
+        "navy": ((0.10, 0.22, 0.50), (0.55, 0.68, 0.95)),      // Languages
     ]
+
+    /// Colour names saved in a shelf file before 0.10 (the kind "Thought" kept "teal"): shown in the colour that replaced them.
+    private static let legacy = ["teal": "gold", "mint": "plum"]
+
+    private static func shade(_ name: String) -> (day: (Double, Double, Double), night: (Double, Double, Double)) {
+        shades[legacy[name] ?? name] ?? shades["grey"]!
+    }
 
     /// For words: headings and links.
     static func text(_ name: String) -> Color {
-        let s = shades[name] ?? shades["grey"]!
+        let s = shade(name)
         return dynamic(day: s.day, night: s.night)
     }
 
     /// For a full-colour button or tile with white on top: the same strong shade day and night.
     static func fill(_ name: String) -> Color {
-        let s = (shades[name] ?? shades["grey"]!).day
+        let s = shade(name).day
         return Color(red: s.0, green: s.1, blue: s.2)
     }
 
@@ -85,7 +97,7 @@ enum Theme {
     /// A calm tile colour for a book without a cover picture, the same for the same title every time.
     static func tile(for title: String) -> Color {
         let tiles: [(Double, Double, Double)] = [
-            (0.48, 0.31, 0.54), (0.20, 0.44, 0.62), (0.13, 0.50, 0.42), (0.66, 0.36, 0.24),
+            (0.48, 0.31, 0.54), (0.20, 0.44, 0.62), (0.50, 0.24, 0.26), (0.66, 0.36, 0.24),
             (0.62, 0.47, 0.14), (0.36, 0.38, 0.62), (0.56, 0.27, 0.38), (0.30, 0.46, 0.30),
         ]
         let sum = title.unicodeScalars.reduce(0) { ($0 &* 31 &+ Int($1.value)) % 9973 }
@@ -196,7 +208,7 @@ struct StoreMarks: View {
                 StoreDot(store: store)
             }
             if book.isLockFree {
-                AppMarkView(.lockOpen, size: 13, colour: Theme.text("teal"))
+                AppMarkView(.lockOpen, size: 13, colour: Theme.text("lime"))
                     .accessibilityLabel("Lock-free")
             }
             if book.isAudio {

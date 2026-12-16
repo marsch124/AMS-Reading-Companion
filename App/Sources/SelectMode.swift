@@ -224,7 +224,7 @@ struct SelectTagPage: View {
     let add: (String) -> Void
     @State private var text = ""
 
-    private let colour = "teal"
+    private let colour = "violet"
 
     private var clean: String { LibraryData.cleanTags([text]).first ?? "" }
 

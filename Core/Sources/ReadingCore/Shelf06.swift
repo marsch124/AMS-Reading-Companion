@@ -55,7 +55,7 @@ public struct NoteKind: Codable, Equatable, Sendable, Identifiable {
     /// What every shelf starts with.
     public static let start: [NoteKind] = [
         NoteKind(id: "quote", name: "Quote", colour: "purple"),
-        NoteKind(id: "thought", name: "Thought", colour: "teal"),
+        NoteKind(id: "thought", name: "Thought", colour: "gold"),
         NoteKind(id: "todo", name: "To do", colour: "red"),
         NoteKind(id: "word", name: "Word to look up", colour: "blue"),
     ]

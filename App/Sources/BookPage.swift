@@ -373,12 +373,12 @@ struct BookPage: View {
             HStack(alignment: .firstTextBaseline) {
                 Text("Tags")
                     .font(.headline)
-                    .foregroundStyle(Theme.text("teal"))
+                    .foregroundStyle(Theme.text("violet"))
                 Spacer(minLength: 8)
                 if !model.readOnly {
                     Button(book.tags.isEmpty ? "Add" : "Edit") { tagging = true }
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Theme.text("teal"))
+                        .foregroundStyle(Theme.text("violet"))
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("book-tags-edit")
                 }
@@ -391,7 +391,7 @@ struct BookPage: View {
                 // A tap on a tag shows every book that carries it.
                 ChipFlow {
                     ForEach(book.allTags, id: \.self) { tag in
-                        Chip(title: tag, colour: "teal", on: false, dot: isStoreTag(tag, book) ? "teal" : nil) {
+                        Chip(title: tag, colour: "violet", on: false, dot: isStoreTag(tag, book) ? "violet" : nil) {
                             var filter = BookFilter()
                             filter.tags = [LibraryData.tagKey(tag)]
                             openRoute?(.results(filter))

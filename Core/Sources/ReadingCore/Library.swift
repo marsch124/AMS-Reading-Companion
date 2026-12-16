@@ -317,7 +317,7 @@ extension LibraryData {
         }
 
         let fresh = newBooks()
-        if !fresh.isEmpty { out.append(Shelf(id: "new", title: "New on the shelf · \(fresh.count)", colour: "mint", note: nil, books: fresh)) }
+        if !fresh.isEmpty { out.append(Shelf(id: "new", title: "New on the shelf · \(fresh.count)", colour: "plum", note: nil, books: fresh)) }
 
         let unread = owned.filter { $0.status == .unread }
             .sorted { ($0.purchased ?? .distantPast, $1.title) > ($1.purchased ?? .distantPast, $0.title) }
@@ -346,7 +346,7 @@ extension LibraryData {
         if !aside.isEmpty { out.append(Shelf(id: "aside", title: "Set aside · \(aside.count)", colour: "brown", note: nil, books: aside)) }
 
         let lockFree = owned.filter(\.isLockFree).sorted(by: byTitle)
-        if !lockFree.isEmpty { out.append(Shelf(id: "lockfree", title: "Lock-free · \(lockFree.count)", colour: "teal", note: nil, books: lockFree)) }
+        if !lockFree.isEmpty { out.append(Shelf(id: "lockfree", title: "Lock-free · \(lockFree.count)", colour: "lime", note: nil, books: lockFree)) }
 
         let audio = owned.filter(\.isAudio).sorted(by: byTitle)
         if !audio.isEmpty { out.append(Shelf(id: "audio", title: "Audiobooks · \(audio.count)", colour: "amber", note: nil, books: audio)) }

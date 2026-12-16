@@ -227,7 +227,7 @@ extension LibraryData {
             NumberLine(name: store.name, count: owned.filter { $0.copies.contains { $0.store == store } }.count, colour: store.rawValue)
         }.filter { $0.count > 0 }.sorted { $0.count > $1.count }
 
-        let kinds: [(String, BookKind, String)] = [("Ebooks", .ebook, "purple"), ("Audiobooks", .audiobook, "amber"), ("PDFs", .pdf, "teal")]
+        let kinds: [(String, BookKind, String)] = [("Ebooks", .ebook, "purple"), ("Audiobooks", .audiobook, "amber"), ("PDFs", .pdf, "wine")]
         n.kinds = kinds.map { name, kind, colour in
             NumberLine(name: name, count: owned.filter { $0.copies.contains { $0.kind == kind } }.count, colour: colour)
         }.filter { $0.count > 0 }
@@ -241,7 +241,7 @@ extension LibraryData {
             NumberLine(name: "Finished", count: owned.filter { $0.status == .finished }.count, colour: "grey"),
         ].filter { $0.count > 0 }
 
-        n.languages = Self.languages(in: owned).map { NumberLine(name: BookLanguage.name($0.code), count: $0.count, colour: "blue") }
+        n.languages = Self.languages(in: owned).map { NumberLine(name: BookLanguage.name($0.code), count: $0.count, colour: "navy") }
         let unknown = owned.filter { $0.language == nil }.count
         if unknown > 0 { n.languages.append(NumberLine(name: "Not known", count: unknown, colour: "grey")) }
 

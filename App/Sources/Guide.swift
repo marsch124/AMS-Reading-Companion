@@ -158,7 +158,7 @@ enum Guide {
             .plain("The book shown on the right has a purple frame on its cover."),
             .plain("A narrow window works like the iPhone."),
         ]),
-        GuideSection(title: "Lock-free books", colour: "teal", lines: [
+        GuideSection(title: "Lock-free books", colour: "lime", lines: [
             .plain("A book is lock-free only when the app is sure: your own files."),
             .plain("On the Mac: Open in Apple Books, Send to Kobo and Send to Kindle."),
             .plain("On iPhone and iPad the page says that sending is done on the Mac."),
@@ -173,6 +173,19 @@ enum Guide {
     ]
 
     static let news: [Release] = [
+        Release(version: "0.10", date: "16 December 2026", items: [
+            "Changed: no more teal and no more mint. Seven places had a blue-green; each now has its own colour that nothing else in the app uses.",
+            "Changed: the Lock-free mark (the open lock under a cover), the Lock-free shelf and the How it works part about lock-free books. Before: teal. Now: lime green.",
+            "Changed: the kind of note “Thought”. Before: teal. Now: gold. A Thought you wrote earlier is gold too, nothing is lost. Your own kinds keep their colours.",
+            "Changed: the PDFs bar on the Numbers page, under By kind. Before: teal. Now: wine red.",
+            "Changed: the By language heading and its bars on the Numbers page. Before: a teal heading over blue bars. Now: both dark blue (navy).",
+            "Changed: Tags — the heading and the Edit button on a book's page, the tag chips, the dot on a tag that comes from a shop's collection, and the pages where you add tags. Before: teal. Now: violet.",
+            "Changed: the shelf “New on the shelf”. Before: mint, a green-blue. Now: plum.",
+            "Changed: one of the eight colours of the cover tiles (a book with no cover picture), on the iPhone, iPad, Mac and the widget. Before: a teal-green. Now: a dark brick red. About one cover in eight changes colour.",
+            "New: “Signs in this app” has one more sign, the violet dot of a tag from a shop's collection: 22 signs. The Lock-free sign there is lime green now.",
+            "Changed: the pictures in How it works that show these colours are taken again, by day and by night.",
+            "Nothing else changes: your books, notes, tags and settings stay as they are.",
+        ]),
         Release(version: "0.9", date: "15 December 2026", items: [
             "Fixed: stars. Before, tapping the star that was already your rating took one star away (3 stars, tap the third, you got 2). Now the tapped star is always your rating, so tapping the same star keeps it. A small word “Clear” beside the stars removes them. It is on “Stars and note” and on the “Just finished” card, and shows only when there are stars.",
             "Changed: the shop signs under each cover. Before, a shop was an 8-point dot in a colour only (grey, red-orange, blue, teal), and you had to know the colours. Now each sign carries letters: A = Apple Books, Ko = Kobo, Ki = Kindle, F = your own file, in white on the shop's colour. The same sign is on a book's page and in Settings beside the book lists.",

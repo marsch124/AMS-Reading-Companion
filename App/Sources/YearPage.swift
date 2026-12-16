@@ -189,7 +189,7 @@ struct YearPage: View {
             section("By store", n.stores, colour: "blue", store: true)
             section("By kind", n.kinds, colour: "purple")
             section("Reading", n.reading, colour: "green")
-            section("By language", n.languages, colour: "teal")
+            section("By language", n.languages, colour: "navy")
             section("Bought per year", n.boughtByYear, colour: "amber")
             section("Finished per year", n.finishedByYear, colour: "purple")
             if let mean = n.meanStars {

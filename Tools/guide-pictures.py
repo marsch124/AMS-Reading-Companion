@@ -17,6 +17,7 @@ parts = re.findall(r'picture: "([a-z]+)", area: (\d+)\.\.\.(\d+)', guide)
 assets = os.path.join(root, "App/Resources/Assets.xcassets")
 for name, top, bottom in parts:
     top, bottom = int(top), int(bottom)
+    if not os.path.exists(os.path.join(raw, 'day', f'{name}.png')): continue  # only retaken parts
     folder = os.path.join(assets, f"guide-{name}.imageset")
     os.makedirs(folder, exist_ok=True)
     images = []
